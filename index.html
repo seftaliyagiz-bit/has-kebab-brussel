@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Has Kebab | Restaurant Turc Halal — Schaerbeek, Bruxelles</title>
+  <meta name="description" content="Has Kebab — restaurant turc halal à Schaerbeek. Kebab, pide, izgara. 4.4/5 sur Google · 838 avis. Ouvert 6j/7.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; frame-src https://www.google.com;">
+  <meta name="theme-color" content="#4A90D9">
+  <meta property="og:title" content="Has Kebab | Restaurant Turc Halal — Schaerbeek, Bruxelles">
+  <meta property="og:description" content="Has Kebab — restaurant turc halal à Schaerbeek. Kebab, pide, izgara. 4.4/5 sur Google · 838 avis. Ouvert 6j/7.">
+  <meta property="og:type" content="restaurant">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --red: #E63946;
+      --red-dark: #C1121F;
+      --red-light: #FF6B6B;
+      --blue: #4A90D9;
+      --blue-dark: #2171B5;
+      --blue-light: #74B3E8;
+      --blue-pale: #EBF4FF;
+      --white: #FFFFFF;
+      --white-off: #F8FAFD;
+      --white-soft: #EEF4FB;
+      --black: #111111;
+      --black-soft: #222222;
+      --text-primary: #111111;
+      --text-secondary: #444444;
+      --text-muted: #888888;
+      --blue-gradient: linear-gradient(135deg, #4A90D9, #74B3E8);
+      --red-gradient: linear-gradient(135deg, #E63946, #FF6B6B);
+      --shadow-blue: 0 4px 24px rgba(74,144,217,0.18);
+      --shadow-blue-hover: 0 8px 40px rgba(74,144,217,0.32);
+      --shadow-red: 0 4px 24px rgba(230,57,70,0.18);
+      --border-blue: 1px solid rgba(74,144,217,0.25);
+      --border-red: 1px solid rgba(230,57,70,0.2);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --section-padding: 100px 0;
+      --container-max: 1200px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition-fast: 0.25s ease;
+      --transition-med: 0.45s ease;
+      --transition-slow: 0.8s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--white-off); color: var(--text-primary); font-family: var(--font-body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--blue); color: var(--white); }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+    .container { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+    section { padding: var(--section-padding); }
+
+    /* ── SCROLL PROGRESS ── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      height: 3px; width: 0%;
+      background: linear-gradient(135deg, #E63946, #4A90D9);
+      transition: width 0.1s linear;
+    }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      height: 72px; padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      border-bottom: 3px solid var(--red);
+      transition: box-shadow 0.3s ease;
+    }
+    #navbar.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.12); }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 900;
+      letter-spacing: -0.01em; user-select: none;
+    }
+    .nav-logo .logo-has { color: var(--red); }
+    .nav-logo .logo-kebab { color: var(--blue-dark); }
+
+    .nav-links {
+      display: flex; gap: 32px; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-secondary); position: relative;
+      transition: color var(--transition-fast);
+    }
+    .nav-links a::after {
+      content: ''; position: absolute;
+      bottom: -4px; left: 0; width: 100%; height: 2px;
+      background: var(--red); transform: scaleX(0);
+      transform-origin: left; transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .lang-toggle {
+      display: flex; gap: 4px; align-items: center; margin-left: 28px;
+    }
+    .lang-btn {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-muted); padding: 4px 10px;
+      border-radius: 4px; background: none;
+      transition: all var(--transition-fast);
+    }
+    .lang-btn.active { background: var(--red); color: white; }
+    .lang-btn:hover:not(.active) { color: var(--red); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      width: 28px; cursor: pointer; background: none;
+      border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; height: 2px; background: var(--red);
+      border-radius: 2px; transition: all 0.35s ease;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    #mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--white);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 32px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    #mobile-menu.open { opacity: 1; pointer-events: all; }
+    #mobile-menu a {
+      font-family: var(--font-display); font-size: 2rem;
+      color: var(--blue-dark); font-weight: 700;
+      transition: color var(--transition-fast);
+    }
+    #mobile-menu a:hover,
+    #mobile-menu a.active-link { color: var(--red); }
+    .mobile-lang {
+      display: flex; gap: 10px; margin-top: 12px;
+    }
+
+    /* ── HERO ── */
+    #hero-section {
+      height: 100vh; min-height: 600px;
+      position: relative; overflow: hidden;
+      background-image: url('has kebab hero.png');
+      background-size: cover; background-position: center;
+      background-attachment: scroll;
+    }
+    .hero-overlay-1 {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.45); z-index: 1;
+    }
+    .hero-overlay-2 {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(26,58,92,0.3) 0%, rgba(230,57,70,0.15) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 100%; text-align: center;
+      padding: 72px 24px 0;
+    }
+    .hero-halal-badge {
+      display: inline-block;
+      background: var(--red); color: white;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 20px;
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards;
+      animation-delay: 0.2s;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 900; letter-spacing: 0.02em; line-height: 1;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards;
+      animation-delay: 0.4s;
+    }
+    .hero-title .title-has {
+      color: var(--red-light);
+      text-shadow: 0 4px 30px rgba(230,57,70,0.4);
+    }
+    .hero-title .title-kebab {
+      color: white;
+      text-shadow: 0 4px 30px rgba(255,255,255,0.2);
+    }
+    .hero-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(135deg, #E63946, #4A90D9);
+      margin: 24px auto;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards;
+      animation-delay: 0.6s;
+    }
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300; color: rgba(255,255,255,0.9);
+      letter-spacing: 0.06em; max-width: 520px;
+      margin: 0 auto;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards;
+      animation-delay: 0.8s;
+    }
+    .hero-rating-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: white; border-radius: 30px;
+      padding: 10px 24px; margin-top: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      color: var(--text-primary);
+      opacity: 0; animation: fadeInUp 0.7s ease forwards;
+      animation-delay: 1.0s;
+      transition: box-shadow var(--transition-fast);
+    }
+    .hero-rating-badge:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.28); }
+    .hero-rating-badge .star-icon { color: var(--red); font-size: 1rem; }
+    .hero-rating-badge .rating-num { font-weight: 700; color: var(--text-primary); font-size: 1rem; }
+    .hero-rating-badge .rating-label { color: var(--text-muted); font-size: 0.85rem; }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      margin-top: 28px;
+      opacity: 0; animation: fadeInUp 0.7s ease forwards;
+      animation-delay: 1.2s;
+    }
+    .btn-red {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 36px; font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--red-gradient); color: white;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+    }
+    .btn-red:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-red);
+    }
+    .btn-blue-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 36px; font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border: 2px solid var(--blue); color: var(--blue);
+      background: transparent; border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+    }
+    .btn-blue-outline:hover {
+      background: var(--blue); color: white;
+      transform: translateY(-2px);
+    }
+    .hero-scroll-arrow {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      color: white; font-size: 1.4rem;
+      animation: bounce 2s ease infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-label {
+      display: block; font-size: 0.7rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--red);
+      opacity: 0.8; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700; color: var(--blue-dark);
+    }
+    .section-line {
+      display: block; width: 50px; height: 3px;
+      background: linear-gradient(135deg, #E63946, #4A90D9);
+      margin: 16px 0;
+    }
+    .section-line-center { margin: 16px auto; }
+    .section-heading-center { text-align: center; }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 55% 45%;
+      gap: 64px; align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap::before {
+      content: ''; position: absolute;
+      top: -12px; left: -12px;
+      width: 22px; height: 22px;
+      border-top: 3px solid var(--red);
+      border-left: 3px solid var(--red);
+      border-radius: 2px 0 0 0;
+      z-index: 1;
+    }
+    .about-image-wrap::after {
+      content: ''; position: absolute;
+      bottom: -12px; right: -12px;
+      width: 22px; height: 22px;
+      border-bottom: 3px solid var(--blue);
+      border-right: 3px solid var(--blue);
+      border-radius: 0 0 2px 0;
+      z-index: 1;
+    }
+    .about-image-wrap img {
+      width: 100%; height: 460px; object-fit: cover;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-blue);
+      border: 3px solid var(--blue-light);
+    }
+    .about-text .section-line { margin: 16px 0; }
+    .about-body {
+      font-size: 1rem; line-height: 1.8;
+      color: var(--text-secondary); margin-bottom: 28px;
+    }
+    .about-info-list { list-style: none; margin-bottom: 20px; }
+    .about-info-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 13px 0; border-bottom: var(--border-blue);
+    }
+    .about-info-item:last-child { border-bottom: none; }
+    .about-info-icon-red { color: var(--red); font-size: 1rem; min-width: 18px; margin-top: 2px; }
+    .about-info-icon-blue { color: var(--blue); font-size: 1rem; min-width: 18px; margin-top: 2px; }
+    .about-info-icon-green { color: #009664; font-size: 1rem; min-width: 18px; margin-top: 2px; }
+    .about-info-text {
+      font-size: 0.92rem; color: var(--text-secondary); line-height: 1.5;
+    }
+    .about-info-text a { color: var(--blue); transition: color var(--transition-fast); }
+    .about-info-text a:hover { color: var(--blue-dark); }
+    .service-tags {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; margin-bottom: 20px;
+    }
+    .service-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: var(--border-blue); color: var(--blue);
+      font-size: 0.8rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 20px;
+      transition: all var(--transition-fast);
+    }
+    .service-tag:hover { background: var(--blue-pale); }
+    .rating-pills {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px;
+    }
+    .rating-pill-red {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: var(--border-red); color: var(--red);
+      padding: 6px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+    .rating-pill-red:hover { background: rgba(230,57,70,0.06); }
+    .rating-pill-blue {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: var(--border-blue); color: var(--blue);
+      padding: 6px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+    .rating-pill-blue:hover { background: var(--blue-pale); }
+    .rating-pill-green {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(0,175,135,0.3); color: #00AF87;
+      padding: 6px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+    .rating-pill-green:hover { background: rgba(0,175,135,0.06); }
+
+    /* ── STATS ── */
+    #stats {
+      background: #1a3a5c;
+      padding: 80px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    }
+    .stat-item {
+      text-align: center; padding: 24px 16px;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: ''; position: absolute; right: 0; top: 20%; height: 60%;
+      width: 1px; background: rgba(255,255,255,0.12);
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900; color: white; line-height: 1;
+    }
+    .stat-sep {
+      width: 30px; height: 2px;
+      background: linear-gradient(135deg, #E63946, #74B3E8);
+      margin: 12px auto;
+    }
+    .stat-label {
+      font-size: 0.85rem; text-transform: uppercase;
+      letter-spacing: 0.12em; color: rgba(255,255,255,0.7);
+    }
+
+    /* ── MENU ── */
+    #menu { background: var(--white-soft); }
+    .tab-bar {
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 48px;
+    }
+    .tab-btn {
+      padding: 10px 24px; font-size: 0.82rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      background: white; border: 2px solid var(--blue); color: var(--blue);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-fast);
+    }
+    .tab-btn:hover:not(.active) { background: var(--blue-pale); }
+    .tab-btn.active-blue {
+      background: var(--blue-gradient); color: white;
+      border-color: transparent; box-shadow: var(--shadow-blue);
+    }
+    .tab-btn.active-red {
+      background: var(--red-gradient); color: white;
+      border-color: transparent; box-shadow: var(--shadow-red);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .menu-card {
+      background: white; border-radius: var(--radius-md);
+      padding: 24px; position: relative;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: all var(--transition-med);
+    }
+    .menu-card[data-category="kebabs"] { border-top: 3px solid var(--red); }
+    .menu-card:not([data-category="kebabs"]) { border-top: 3px solid var(--blue); }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-blue);
+    }
+    .menu-card[data-category="kebabs"]:hover { box-shadow: var(--shadow-red); }
+    .menu-card-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px; margin-bottom: 12px;
+    }
+    .menu-icon-wrap-red {
+      width: 36px; height: 36px; min-width: 36px; border-radius: 50%;
+      background: rgba(230,57,70,0.1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .menu-icon-wrap-red i { color: var(--red); font-size: 0.9rem; }
+    .menu-icon-wrap-blue {
+      width: 36px; height: 36px; min-width: 36px; border-radius: 50%;
+      background: var(--blue-pale);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .menu-icon-wrap-blue i { color: var(--blue); font-size: 0.9rem; }
+    .halal-badge-mini {
+      font-size: 0.65rem; font-weight: 700;
+      background: rgba(0,150,100,0.1); color: #009664;
+      border: 1px solid rgba(0,150,100,0.2);
+      padding: 2px 7px; border-radius: 10px;
+      white-space: nowrap; align-self: flex-start;
+    }
+    .menu-name {
+      font-size: 1rem; font-weight: 700; color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .menu-sub {
+      font-size: 0.82rem; font-style: italic; color: var(--text-muted);
+    }
+    .menu-note {
+      text-align: center; margin-top: 32px;
+      font-size: 0.85rem; font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--white); }
+    .gallery-masonry { columns: 3; column-gap: 16px; }
+    .gallery-item {
+      break-inside: avoid; margin-bottom: 16px;
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-md); cursor: pointer;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .gallery-item img {
+      width: 100%; display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(230,57,70,0.3), rgba(74,144,217,0.3));
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay i { color: white; font-size: 1.5rem; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 9998;
+      background: rgba(0,0,0,0.95);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #lightbox.open { opacity: 1; pointer-events: all; }
+    #lightbox-img {
+      max-width: 90vw; max-height: 90vh;
+      object-fit: contain; border-radius: var(--radius-md);
+      transition: opacity 0.2s ease;
+    }
+    #lightbox-close {
+      position: absolute; top: 20px; right: 28px;
+      color: var(--red); font-size: 2rem;
+      background: none; border: none; cursor: pointer;
+      transition: opacity var(--transition-fast);
+    }
+    #lightbox-close:hover { opacity: 0.7; }
+    .lightbox-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      color: var(--blue); font-size: 2rem;
+      background: rgba(255,255,255,0.1); border: none; cursor: pointer;
+      padding: 12px 18px; border-radius: var(--radius-sm);
+      transition: background var(--transition-fast);
+    }
+    .lightbox-arrow:hover { background: rgba(74,144,217,0.25); }
+    #lightbox-prev { left: 16px; }
+    #lightbox-next { right: 16px; }
+
+    /* ── HOURS ── */
+    #hours { background: var(--white-soft); }
+    .hours-table { max-width: 600px; margin: 0 auto; }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      align-items: center; padding: 16px 0;
+      border-bottom: 1px solid rgba(74,144,217,0.15);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-size: 0.95rem; font-weight: 500; color: var(--text-secondary); }
+    .hours-time { font-size: 0.95rem; font-weight: 700; color: var(--blue-dark); text-align: right; }
+    .hours-closed { color: var(--red); display: flex; align-items: center; gap: 6px; }
+    .hours-row.today {
+      background: var(--blue-pale);
+      border-left: 3px solid var(--blue);
+      border-radius: var(--radius-sm);
+      padding: 16px 12px;
+    }
+    .hours-row.today .hours-day { color: var(--blue-dark); font-weight: 600; }
+    .open-now-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(46,160,67,0.12); color: #2e9e43;
+      border: 1px solid rgba(46,160,67,0.25);
+      font-size: 0.72rem; padding: 2px 9px;
+      border-radius: 10px; margin-left: 8px; font-weight: 700;
+    }
+    .open-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #2e9e43; display: inline-block;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--white); }
+    .rating-summary {
+      display: flex; gap: 40px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 48px;
+    }
+    .rating-block {
+      background: white; border-radius: var(--radius-md);
+      padding: 24px 32px; text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      transition: all var(--transition-fast);
+    }
+    .rating-block:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    }
+    .rating-block-google { border-top: 3px solid var(--blue); }
+    .rating-block-trip { border-top: 3px solid #00AF87; }
+    .rating-block-icon {
+      font-size: 1.6rem; margin-bottom: 8px;
+    }
+    .rating-block-icon.google-icon { color: var(--blue); }
+    .rating-block-icon.trip-icon { color: #00AF87; }
+    .rating-block-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem; font-weight: 700; color: var(--blue-dark);
+      line-height: 1;
+    }
+    .rating-block-stars {
+      display: flex; justify-content: center; gap: 4px;
+      margin: 8px 0 6px;
+    }
+    .rating-block-stars i { color: var(--red); font-size: 1rem; }
+    .rating-block-stars .trip-star { color: #00AF87; }
+    .rating-block-count { font-size: 0.85rem; color: var(--text-muted); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .review-card {
+      background: white; border-radius: var(--radius-md);
+      padding: 28px; box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: all var(--transition-fast);
+    }
+    .review-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 28px rgba(0,0,0,0.1);
+    }
+    .review-card-1 { border-left: 3px solid var(--red); }
+    .review-card-2 { border-left: 3px solid var(--blue); }
+    .review-card-3 { border-left: 3px solid #00AF87; }
+    .review-quote-icon { color: var(--blue); font-size: 1.4rem; margin-bottom: 12px; opacity: 0.6; }
+    .review-text {
+      font-size: 0.92rem; line-height: 1.7;
+      color: var(--text-secondary); font-style: italic; margin-bottom: 16px;
+    }
+    .review-stars { display: flex; gap: 3px; margin-bottom: 10px; }
+    .review-stars i { color: var(--red); font-size: 0.85rem; }
+    .review-author { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); }
+    .review-source { font-size: 0.78rem; margin-top: 2px; font-weight: 600; }
+    .review-source-google-red { color: var(--red); }
+    .review-source-google-blue { color: var(--blue); }
+    .review-source-trip { color: #00AF87; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: #1a3a5c; color: white;
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: start;
+    }
+    #contact .section-title { color: white; }
+    #contact .section-label { color: rgba(255,100,110,0.9); }
+    .contact-info-list { list-style: none; margin-bottom: 28px; }
+    .contact-info-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .contact-info-item:last-child { border-bottom: none; }
+    .ci-icon-red { color: var(--red-light); font-size: 1rem; min-width: 18px; margin-top: 2px; }
+    .ci-icon-blue { color: var(--blue-light); font-size: 1rem; min-width: 18px; margin-top: 2px; }
+    .ci-icon-green { color: #5dd9b0; font-size: 1rem; min-width: 18px; margin-top: 2px; }
+    .ci-text { font-size: 0.92rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+    .ci-text a { color: white; transition: opacity var(--transition-fast); }
+    .ci-text a:hover { opacity: 0.75; }
+    .ci-text-red { color: rgba(255,107,107,0.9); display: flex; align-items: center; gap: 6px; }
+    .btn-contact-call {
+      width: 100%; padding: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--red-gradient); color: white;
+      border-radius: var(--radius-sm); border: none;
+      transition: all var(--transition-fast); cursor: pointer;
+    }
+    .btn-contact-call:hover {
+      background: var(--red-dark); transform: translateY(-2px);
+      box-shadow: var(--shadow-red);
+    }
+    .btn-contact-wa {
+      width: 100%; padding: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: transparent; color: white;
+      border: 2px solid white; border-radius: var(--radius-sm);
+      margin-top: 12px; transition: all var(--transition-fast);
+    }
+    .btn-contact-wa:hover {
+      background: rgba(255,255,255,0.1); transform: translateY(-2px);
+    }
+    .map-wrap iframe {
+      width: 100%; height: 420px; display: block;
+      border-radius: var(--radius-md);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    /* ── STICKY MOBILE CTA ── */
+    #sticky-cta {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 997;
+      background: white; border-top: 2px solid var(--red);
+      grid-template-columns: 1fr 1fr;
+    }
+    .sticky-call {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 16px 12px;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--red-gradient); color: white;
+      transition: opacity var(--transition-fast);
+    }
+    .sticky-call:hover { opacity: 0.9; }
+    .sticky-wa {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 16px 12px;
+      font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: #25D366; color: white;
+      transition: opacity var(--transition-fast);
+    }
+    .sticky-wa:hover { opacity: 0.9; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d2137;
+      border-top: 3px solid var(--red);
+      padding: 48px 0 32px; text-align: center; color: white;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem; font-weight: 900; margin-bottom: 12px;
+    }
+    .footer-logo .f-has { color: var(--red); }
+    .footer-logo .f-kebab { color: white; }
+    .footer-tagline {
+      font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 16px;
+    }
+    .footer-halal {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,150,100,0.15); color: #5dd9b0;
+      border: 1px solid rgba(0,150,100,0.3);
+      font-size: 0.72rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 14px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .footer-nav {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 8px 24px; list-style: none; margin-bottom: 24px;
+    }
+    .footer-nav a {
+      font-size: 0.8rem; color: rgba(255,255,255,0.5);
+      transition: color var(--transition-fast);
+    }
+    .footer-nav a:hover { color: var(--red); }
+    .footer-socials {
+      display: flex; justify-content: center; gap: 12px; margin-bottom: 28px;
+    }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7); font-size: 1rem;
+      transition: all var(--transition-fast);
+    }
+    .social-btn:hover { background: var(--red); border-color: var(--red); color: white; }
+    .social-btn.trip:hover { background: #00AF87; border-color: #00AF87; }
+    .footer-divider {
+      height: 1px; background: rgba(255,255,255,0.1); margin: 0 0 24px;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      :root { --section-padding: 70px 0; }
+      .container { padding: 0 16px; }
+      #navbar { padding: 0 20px; }
+      .nav-links, .lang-toggle { display: none !important; }
+      .hamburger { display: flex; }
+      #sticky-cta { display: grid; }
+      body { padding-bottom: 80px; }
+
+      .hero-title { font-size: clamp(2.8rem, 10vw, 4.5rem); }
+      .hero-btns { flex-direction: column; align-items: center; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-image-wrap { order: 2; }
+      .about-image-wrap img { height: 280px; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2)::after { display: none; }
+      .stat-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .stat-item:nth-child(3),
+      .stat-item:nth-child(4) { border-bottom: none; }
+
+      .gallery-masonry { columns: 2; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .map-wrap iframe { height: 280px; }
+      .rating-summary { gap: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.5rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-masonry { columns: 1; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .btn-red, .btn-blue-outline { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="progress-bar"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <span class="logo-has">Has</span><span class="logo-kebab"> Kebab</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about"   data-lang-fr="À propos"    data-lang-nl="Over ons"          data-lang-en="About"       data-lang-tr="Hakkında">À propos</a></li>
+      <li><a href="#menu"    data-lang-fr="Menu"         data-lang-nl="Menu"              data-lang-en="Menu"        data-lang-tr="Menü">Menu</a></li>
+      <li><a href="#gallery" data-lang-fr="Galerie"      data-lang-nl="Galerij"           data-lang-en="Gallery"     data-lang-tr="Galeri">Galerie</a></li>
+      <li><a href="#hours"   data-lang-fr="Horaires"     data-lang-nl="Openingstijden"    data-lang-en="Hours"       data-lang-tr="Saatler">Horaires</a></li>
+      <li><a href="#reviews" data-lang-fr="Avis"         data-lang-nl="Beoordelingen"     data-lang-en="Reviews"     data-lang-tr="Yorumlar">Avis</a></li>
+      <li><a href="#contact" data-lang-fr="Contact"      data-lang-nl="Contact"           data-lang-en="Contact"     data-lang-tr="İletişim">Contact</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="fr">FR</button>
+      <button class="lang-btn" data-lang="nl">NL</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="tr">TR</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu">
+    <a href="#about"   class="mobile-link" data-lang-fr="À propos"   data-lang-nl="Over ons"       data-lang-en="About"       data-lang-tr="Hakkında">À propos</a>
+    <a href="#menu"    class="mobile-link" data-lang-fr="Menu"        data-lang-nl="Menu"           data-lang-en="Menu"        data-lang-tr="Menü">Menu</a>
+    <a href="#gallery" class="mobile-link" data-lang-fr="Galerie"     data-lang-nl="Galerij"        data-lang-en="Gallery"     data-lang-tr="Galeri">Galerie</a>
+    <a href="#hours"   class="mobile-link" data-lang-fr="Horaires"    data-lang-nl="Openingstijden" data-lang-en="Hours"       data-lang-tr="Saatler">Horaires</a>
+    <a href="#reviews" class="mobile-link" data-lang-fr="Avis"        data-lang-nl="Beoordelingen"  data-lang-en="Reviews"     data-lang-tr="Yorumlar">Avis</a>
+    <a href="#contact" class="mobile-link" data-lang-fr="Contact"     data-lang-nl="Contact"        data-lang-en="Contact"     data-lang-tr="İletişim">Contact</a>
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fr">FR</button>
+      <button class="lang-btn" data-lang="nl">NL</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="tr">TR</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero-section">
+    <div class="hero-overlay-1"></div>
+    <div class="hero-overlay-2"></div>
+    <div class="hero-content">
+      <span class="hero-halal-badge"
+            data-lang-fr="HALAL CERTIFIÉ"
+            data-lang-nl="HALAL GECERTIFICEERD"
+            data-lang-en="HALAL CERTIFIED"
+            data-lang-tr="HELAL SERTİFİKALI">HALAL CERTIFIÉ</span>
+      <h1 class="hero-title">
+        <span class="title-has">Has</span><span class="title-kebab"> Kebab</span>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline"
+         data-lang-fr="Kebab, Pide et Grillades — Fait avec passion depuis des années"
+         data-lang-nl="Kebab, Pide en Grillgerechten — Met passie bereid"
+         data-lang-en="Kebab, Pide and Grills — Made with passion for years"
+         data-lang-tr="Kebap, Pide ve Izgara — Yıllardır tutkuyla hazırlanıyor">
+        Kebab, Pide et Grillades — Fait avec passion depuis des années
+      </p>
+      <a href="https://www.google.com/search?q=Has+Pide+Kebap+Reviews" target="_blank" rel="noopener noreferrer" class="hero-rating-badge">
+        <i class="fa-solid fa-star star-icon"></i>
+        <span class="rating-num">4.4</span>
+        <span class="rating-label">· 838 avis Google</span>
+      </a>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-red">
+          <i class="fa-solid fa-utensils"></i>
+          <span data-lang-fr="Voir le menu" data-lang-nl="Ons menu" data-lang-en="Our menu" data-lang-tr="Menümüz">Voir le menu</span>
+        </a>
+        <a href="tel:+3222038300" class="btn-blue-outline">
+          <i class="fa-solid fa-phone"></i>
+          <span data-lang-fr="Nous appeler" data-lang-nl="Bel ons" data-lang-en="Call us" data-lang-tr="Bizi arayın">Nous appeler</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <span class="section-label"
+                data-lang-fr="Notre histoire"
+                data-lang-nl="Ons verhaal"
+                data-lang-en="Our story"
+                data-lang-tr="Hikayemiz">Notre histoire</span>
+          <h2 class="section-title"
+              data-lang-fr="Tradition &amp; Authenticité"
+              data-lang-nl="Traditie &amp; Authenticiteit"
+              data-lang-en="Tradition &amp; Authenticity"
+              data-lang-tr="Gelenek &amp; Özgünlük">Tradition &amp; Authenticité</h2>
+          <span class="section-line"></span>
+          <p class="about-body"
+             data-lang-fr="Has Kebab est une institution à Schaerbeek depuis des années. Nous préparons chaque kebab, chaque pide avec des ingrédients frais et halal, dans le respect de la tradition turque."
+             data-lang-nl="Has Kebab is al jaren een begrip in Schaerbeek. Wij bereiden elke kebab, elke pide met verse en halale ingrediënten, met respect voor de Turkse traditie."
+             data-lang-en="Has Kebab has been an institution in Schaerbeek for years. We prepare every kebab, every pide with fresh and halal ingredients, respecting Turkish tradition."
+             data-lang-tr="Has Kebab, yıllardır Schaerbeek'te bir kurum olma özelliğini korumaktadır. Her kebabı, her pideyi taze ve helal malzemelerle, Türk geleneğine saygıyla hazırlıyoruz.">
+            Has Kebab est une institution à Schaerbeek depuis des années. Nous préparons chaque kebab, chaque pide avec des ingrédients frais et halal, dans le respect de la tradition turque.
+          </p>
+          <ul class="about-info-list">
+            <li class="about-info-item">
+              <i class="fa-solid fa-location-dot about-info-icon-red"></i>
+              <span class="about-info-text">Chaussée de Haecht 115, 1030 Schaerbeek, Bruxelles</span>
+            </li>
+            <li class="about-info-item">
+              <i class="fa-solid fa-phone about-info-icon-blue"></i>
+              <span class="about-info-text"><a href="tel:+3222038300">+32 2 203 83 00</a></span>
+            </li>
+            <li class="about-info-item">
+              <i class="fa-solid fa-clock about-info-icon-blue"></i>
+              <span class="about-info-text"
+                    data-lang-fr="Lun–Mer, Ven–Dim: 11h–23h · Jeudi: fermé"
+                    data-lang-nl="Ma–Wo, Vr–Zo: 11u–23u · Donderdag: gesloten"
+                    data-lang-en="Mon–Wed, Fri–Sun: 11AM–11PM · Thursday: closed"
+                    data-lang-tr="Pzt–Çar, Cu–Paz: 11–23 · Perşembe: kapalı">
+                Lun–Mer, Ven–Dim: 11h–23h · Jeudi: fermé
+              </span>
+            </li>
+            <li class="about-info-item">
+              <i class="fa-solid fa-leaf about-info-icon-green"></i>
+              <span class="about-info-text"
+                    data-lang-fr="100% Halal certifié"
+                    data-lang-nl="100% Halal gecertificeerd"
+                    data-lang-en="100% Halal certified"
+                    data-lang-tr="100% Helal sertifikalı">100% Halal certifié</span>
+            </li>
+          </ul>
+          <div class="service-tags">
+            <span class="service-tag">
+              <i class="fa-solid fa-umbrella-beach"></i>
+              <span data-lang-fr="Terrasse extérieure" data-lang-nl="Buitenterras" data-lang-en="Outdoor seating" data-lang-tr="Dış mekan">Terrasse extérieure</span>
+            </span>
+            <span class="service-tag">
+              <i class="fa-solid fa-child-reaching"></i>
+              <span data-lang-fr="Menu enfants" data-lang-nl="Kindermenu" data-lang-en="Kids menu" data-lang-tr="Çocuk menüsü">Menu enfants</span>
+            </span>
+          </div>
+          <div class="rating-pills">
+            <a href="https://www.google.com/search?sa=X&q=Has+Pide+Kebap+Reviews&tbm=lcl" target="_blank" rel="noopener noreferrer" class="rating-pill-red">
+              <i class="fa-solid fa-star"></i>4.4/5 Google · 838 avis
+            </a>
+            <a href="https://www.takeaway.com/be-fr/menu/has-pide" target="_blank" rel="noopener noreferrer" class="rating-pill-blue">
+              <i class="fa-solid fa-star"></i>4.0/5 Just Eat · 245 avis
+            </a>
+            <a href="https://www.tripadvisor.com.tr/Restaurant_Review-g188644-d9566645-Reviews-Has_Kebab-Brussels.html" target="_blank" rel="noopener noreferrer" class="rating-pill-green">
+              <i class="fa-solid fa-star"></i>TripAdvisor
+            </a>
+          </div>
+        </div>
+        <div class="about-image-wrap reveal">
+          <img src="has kebab yemek.png" alt="Spécialités Has Kebab Schaerbeek">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number" data-count="838" data-suffix="">0</div>
+          <div class="stat-sep"></div>
+          <div class="stat-label"
+               data-lang-fr="Avis Google"
+               data-lang-nl="Google reviews"
+               data-lang-en="Google reviews"
+               data-lang-tr="Google yorumu">Avis Google</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number" data-count="4.4" data-decimals="1">0</div>
+          <div class="stat-sep"></div>
+          <div class="stat-label"
+               data-lang-fr="Note Google"
+               data-lang-nl="Google score"
+               data-lang-en="Google rating"
+               data-lang-tr="Google puanı">Note Google</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number" data-count="245" data-suffix="">0</div>
+          <div class="stat-sep"></div>
+          <div class="stat-label"
+               data-lang-fr="Avis Just Eat"
+               data-lang-nl="Just Eat reviews"
+               data-lang-en="Just Eat reviews"
+               data-lang-tr="Just Eat yorumu">Avis Just Eat</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-number" data-static="6/7">6/7</div>
+          <div class="stat-sep"></div>
+          <div class="stat-label"
+               data-lang-fr="Jours ouverts"
+               data-lang-nl="Dagen open"
+               data-lang-en="Days open"
+               data-lang-tr="Gün açık">Jours ouverts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-heading-center reveal">
+        <span class="section-label"
+              data-lang-fr="Nos spécialités"
+              data-lang-nl="Onze specialiteiten"
+              data-lang-en="Our specialities"
+              data-lang-tr="Özel yemeklerimiz">Nos spécialités</span>
+        <h2 class="section-title"
+            data-lang-fr="La Carte"
+            data-lang-nl="De Kaart"
+            data-lang-en="The Menu"
+            data-lang-tr="Menü">La Carte</h2>
+        <span class="section-line section-line-center"></span>
+      </div>
+
+      <div class="tab-bar reveal">
+        <button class="tab-btn active-red" data-filter="kebabs">
+          <i class="fa-solid fa-fire" style="margin-right:6px;"></i>Kebabs
+        </button>
+        <button class="tab-btn" data-filter="pides">
+          <i class="fa-solid fa-bread-slice" style="margin-right:6px;"></i>Pides
+        </button>
+        <button class="tab-btn" data-filter="grillades">
+          <i class="fa-solid fa-drumstick-bite" style="margin-right:6px;"></i>
+          <span data-lang-fr="Grillades" data-lang-nl="Grillgerechten" data-lang-en="Grills" data-lang-tr="Izgaralar">Grillades</span>
+        </button>
+        <button class="tab-btn" data-filter="boissons">
+          <i class="fa-solid fa-glass-water" style="margin-right:6px;"></i>
+          <span data-lang-fr="Boissons" data-lang-nl="Dranken" data-lang-en="Drinks" data-lang-tr="İçecekler">Boissons</span>
+        </button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+
+        <!-- KEBABS -->
+        <div class="menu-card reveal" data-category="kebabs" style="transition-delay:0.06s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-red"><i class="fa-solid fa-fire"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Adana Kebab</div>
+          <div class="menu-sub">Brochette de kefta épicée</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="kebabs" style="transition-delay:0.12s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-red"><i class="fa-solid fa-fire"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Urfa Kebab</div>
+          <div class="menu-sub">Brochette de kefta douce</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="kebabs" style="transition-delay:0.18s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-red"><i class="fa-solid fa-fire"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Tavuk Sis</div>
+          <div class="menu-sub">Brochette de poulet</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="kebabs" style="transition-delay:0.24s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-red"><i class="fa-solid fa-fire"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Kuzu Sis</div>
+          <div class="menu-sub">Brochette d'agneau</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="kebabs" style="transition-delay:0.30s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-red"><i class="fa-solid fa-fire"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Döner Kebab</div>
+          <div class="menu-sub">Kebab à la broche</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="kebabs" style="transition-delay:0.36s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-red"><i class="fa-solid fa-fire"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Karışık Izgara</div>
+          <div class="menu-sub">Grillade mixte</div>
+        </div>
+
+        <!-- PIDES -->
+        <div class="menu-card reveal" data-category="pides" style="transition-delay:0.06s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-bread-slice"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Kiymali Pide</div>
+          <div class="menu-sub">Pide à la viande hachée</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="pides" style="transition-delay:0.12s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-bread-slice"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Kaşarli Pide</div>
+          <div class="menu-sub">Pide au fromage</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="pides" style="transition-delay:0.18s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-bread-slice"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Sucuklu Pide</div>
+          <div class="menu-sub">Pide à la saucisse</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="pides" style="transition-delay:0.24s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-bread-slice"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Yumurtali Pide</div>
+          <div class="menu-sub">Pide à l'oeuf</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="pides" style="transition-delay:0.30s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-bread-slice"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Karışık Pide</div>
+          <div class="menu-sub">Pide mixte</div>
+        </div>
+
+        <!-- GRILLADES -->
+        <div class="menu-card reveal" data-category="grillades" style="transition-delay:0.06s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-drumstick-bite"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Kofte</div>
+          <div class="menu-sub">Boulettes de viande grillées</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="grillades" style="transition-delay:0.12s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-drumstick-bite"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Pirzola</div>
+          <div class="menu-sub">Côtelettes d'agneau</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="grillades" style="transition-delay:0.18s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-drumstick-bite"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Tavuk Kanat</div>
+          <div class="menu-sub">Ailes de poulet</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="grillades" style="transition-delay:0.24s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-drumstick-bite"></i></div>
+            <span class="halal-badge-mini">HALAL</span>
+          </div>
+          <div class="menu-name">Tandir</div>
+          <div class="menu-sub">Agneau au four</div>
+        </div>
+
+        <!-- BOISSONS -->
+        <div class="menu-card reveal" data-category="boissons" style="transition-delay:0.06s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-glass-water"></i></div>
+          </div>
+          <div class="menu-name">Ayran</div>
+          <div class="menu-sub">Yaourt salé</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="boissons" style="transition-delay:0.12s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-glass-water"></i></div>
+          </div>
+          <div class="menu-name">Çay</div>
+          <div class="menu-sub">Thé turc</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="boissons" style="transition-delay:0.18s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-glass-water"></i></div>
+          </div>
+          <div class="menu-name">Su</div>
+          <div class="menu-sub">Eau minérale</div>
+        </div>
+
+        <div class="menu-card reveal" data-category="boissons" style="transition-delay:0.24s">
+          <div class="menu-card-header">
+            <div class="menu-icon-wrap-blue"><i class="fa-solid fa-glass-water"></i></div>
+          </div>
+          <div class="menu-name">Meşrubat</div>
+          <div class="menu-sub">Boissons gazeuses</div>
+        </div>
+
+      </div>
+
+      <p class="menu-note reveal"
+         data-lang-fr="Menu à titre indicatif — Prix disponibles sur place ou par téléphone"
+         data-lang-nl="Menu ter informatie — Prijzen beschikbaar ter plaatse of per telefoon"
+         data-lang-en="Menu for reference — Prices available on-site or by phone"
+         data-lang-tr="Menü referans amaçlıdır — Fiyatlar yerinde veya telefonda mevcuttur">
+        Menu à titre indicatif — Prix disponibles sur place ou par téléphone
+      </p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-heading-center reveal">
+        <span class="section-label"
+              data-lang-fr="Notre cuisine"
+              data-lang-nl="Onze keuken"
+              data-lang-en="Our cuisine"
+              data-lang-tr="Mutfağımız">Notre cuisine</span>
+        <h2 class="section-title"
+            data-lang-fr="Galerie"
+            data-lang-nl="Galerij"
+            data-lang-en="Gallery"
+            data-lang-tr="Galeri">Galerie</h2>
+        <span class="section-line section-line-center"></span>
+      </div>
+      <div class="gallery-masonry reveal">
+        <div class="gallery-item" data-index="0">
+          <img src="has kebab galeri.png" alt="Has Kebab Schaerbeek" loading="lazy">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-index="1">
+          <img src="has kebab yemek 1.png" alt="Spécialité Has Kebab" loading="lazy">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-index="2">
+          <img src="has kebab yemek 2.png" alt="Kebab Has Kebab" loading="lazy">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-index="3">
+          <img src="has kebab yemek 3.png" alt="Pide Has Kebab" loading="lazy">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-index="4">
+          <img src="has kebab yemek 4.png" alt="Izgara Has Kebab" loading="lazy">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-index="5">
+          <img src="has kebab yemek 5.png" alt="Grillade Has Kebab" loading="lazy">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-index="6">
+          <img src="has kebab yemek 6.png" alt="Plat turc Has Kebab" loading="lazy">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-index="7">
+          <img src="has kebab yemek 7.png" alt="Cuisine Has Kebab" loading="lazy">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie">
+    <button id="lightbox-close" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-arrow" id="lightbox-prev" aria-label="Précédent"><i class="fa-solid fa-chevron-left"></i></button>
+    <img id="lightbox-img" src="" alt="Galerie Has Kebab">
+    <button class="lightbox-arrow" id="lightbox-next" aria-label="Suivant"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- HOURS -->
+  <section id="hours">
+    <div class="container">
+      <div class="section-heading-center reveal">
+        <span class="section-label"
+              data-lang-fr="Quand nous rendre visite"
+              data-lang-nl="Wanneer ons bezoeken"
+              data-lang-en="When to visit us"
+              data-lang-tr="Ziyaret saatleri">Quand nous rendre visite</span>
+        <h2 class="section-title"
+            data-lang-fr="Horaires d'ouverture"
+            data-lang-nl="Openingstijden"
+            data-lang-en="Opening Hours"
+            data-lang-tr="Çalışma Saatleri">Horaires d'ouverture</h2>
+        <span class="section-line section-line-center"></span>
+      </div>
+      <div class="hours-table reveal">
+        <div class="hours-row" data-day="1">
+          <span class="hours-day"
+                data-lang-fr="Lundi"
+                data-lang-nl="Maandag"
+                data-lang-en="Monday"
+                data-lang-tr="Pazartesi">Lundi</span>
+          <span class="hours-time">11:00 – 23:00</span>
+        </div>
+        <div class="hours-row" data-day="2">
+          <span class="hours-day"
+                data-lang-fr="Mardi"
+                data-lang-nl="Dinsdag"
+                data-lang-en="Tuesday"
+                data-lang-tr="Salı">Mardi</span>
+          <span class="hours-time">11:00 – 23:00</span>
+        </div>
+        <div class="hours-row" data-day="3">
+          <span class="hours-day"
+                data-lang-fr="Mercredi"
+                data-lang-nl="Woensdag"
+                data-lang-en="Wednesday"
+                data-lang-tr="Çarşamba">Mercredi</span>
+          <span class="hours-time">11:00 – 23:00</span>
+        </div>
+        <div class="hours-row" data-day="4">
+          <span class="hours-day"
+                data-lang-fr="Jeudi"
+                data-lang-nl="Donderdag"
+                data-lang-en="Thursday"
+                data-lang-tr="Perşembe">Jeudi</span>
+          <span class="hours-time hours-closed">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <span data-lang-fr="Fermé"
+                  data-lang-nl="Gesloten"
+                  data-lang-en="Closed"
+                  data-lang-tr="Kapalı">Fermé</span>
+          </span>
+        </div>
+        <div class="hours-row" data-day="5">
+          <span class="hours-day"
+                data-lang-fr="Vendredi"
+                data-lang-nl="Vrijdag"
+                data-lang-en="Friday"
+                data-lang-tr="Cuma">Vendredi</span>
+          <span class="hours-time">11:00 – 23:00</span>
+        </div>
+        <div class="hours-row" data-day="6">
+          <span class="hours-day"
+                data-lang-fr="Samedi"
+                data-lang-nl="Zaterdag"
+                data-lang-en="Saturday"
+                data-lang-tr="Cumartesi">Samedi</span>
+          <span class="hours-time">11:00 – 23:00</span>
+        </div>
+        <div class="hours-row" data-day="0">
+          <span class="hours-day"
+                data-lang-fr="Dimanche"
+                data-lang-nl="Zondag"
+                data-lang-en="Sunday"
+                data-lang-tr="Pazar">Dimanche</span>
+          <span class="hours-time">11:00 – 23:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-heading-center reveal">
+        <span class="section-label"
+              data-lang-fr="Ce que disent nos clients"
+              data-lang-nl="Wat onze klanten zeggen"
+              data-lang-en="What our guests say"
+              data-lang-tr="Misafirlerimiz ne diyor">Ce que disent nos clients</span>
+        <h2 class="section-title"
+            data-lang-fr="Avis clients"
+            data-lang-nl="Klantbeoordelingen"
+            data-lang-en="Customer reviews"
+            data-lang-tr="Müşteri yorumları">Avis clients</h2>
+        <span class="section-line section-line-center"></span>
+      </div>
+
+      <div class="rating-summary reveal">
+        <a href="https://www.google.com/search?sa=X&q=Has+Pide+Kebap+Reviews&tbm=lcl" target="_blank" rel="noopener noreferrer" class="rating-block rating-block-google">
+          <div class="rating-block-icon google-icon"><i class="fa-brands fa-google"></i></div>
+          <div class="rating-block-num">4.4</div>
+          <div class="rating-block-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <div class="rating-block-count">838 avis · Google</div>
+        </a>
+        <a href="https://www.tripadvisor.com.tr/Restaurant_Review-g188644-d9566645-Reviews-Has_Kebab-Brussels.html" target="_blank" rel="noopener noreferrer" class="rating-block rating-block-trip">
+          <div class="rating-block-icon trip-icon"><i class="fa-brands fa-tripadvisor"></i></div>
+          <div class="rating-block-num" style="font-size:1.5rem;padding:8px 0;color:#00AF87;">TripAdvisor</div>
+          <div class="rating-block-stars">
+            <i class="fa-solid fa-star trip-star"></i>
+            <i class="fa-solid fa-star trip-star"></i>
+            <i class="fa-solid fa-star trip-star"></i>
+            <i class="fa-solid fa-star trip-star"></i>
+            <i class="fa-solid fa-star trip-star"></i>
+          </div>
+          <div class="rating-block-count">Has Kebab · Bruxelles</div>
+        </a>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card review-card-1 reveal">
+          <div class="review-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+          <p class="review-text"
+             data-lang-fr="Meilleur kebab du quartier! Les pides sont croustillantes et généreuses. Service rapide et personnel accueillant. On revient tout le temps!"
+             data-lang-nl="Beste kebab van de buurt! De pides zijn krokant en royaal. Snelle service en vriendelijk personeel. We komen altijd terug!"
+             data-lang-en="Best kebab in the neighborhood! The pides are crispy and generous. Fast service and welcoming staff. We keep coming back!"
+             data-lang-tr="Mahallenin en iyi kebabı! Pideler çıtır çıtır ve cömert. Hızlı servis ve sıcak personel. Hep geri dönüyoruz!">
+            Meilleur kebab du quartier! Les pides sont croustillantes et généreuses. Service rapide et personnel accueillant. On revient tout le temps!
+          </p>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-author">Yasmine B.</div>
+          <div class="review-source review-source-google-red">Google</div>
+        </div>
+        <div class="review-card review-card-2 reveal">
+          <div class="review-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+          <p class="review-text"
+             data-lang-fr="Très bonne qualité pour le prix. Le döner kebab est copieux et savoureux, la viande est vraiment halal et fraîche. Recommandé!"
+             data-lang-nl="Zeer goede kwaliteit voor de prijs. De döner kebab is royaal en smakelijk, het vlees is echt halal en vers. Aanbevolen!"
+             data-lang-en="Very good quality for the price. The döner kebab is generous and tasty, the meat is truly halal and fresh. Recommended!"
+             data-lang-tr="Fiyat için çok iyi kalite. Döner kebab cömert ve lezzetli, et gerçekten helal ve taze. Tavsiye edilir!">
+            Très bonne qualité pour le prix. Le döner kebab est copieux et savoureux, la viande est vraiment halal et fraîche. Recommandé!
+          </p>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-author">Thomas M.</div>
+          <div class="review-source review-source-google-blue">Google</div>
+        </div>
+        <div class="review-card review-card-3 reveal">
+          <div class="review-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+          <p class="review-text"
+             data-lang-fr="Une adresse incontournable à Schaerbeek. Les grillades sont excellentes, cuites à la perfection. Ambiance familiale et chaleureuse!"
+             data-lang-nl="Een must in Schaerbeek. De grillgerechten zijn uitstekend, perfect gaar. Familiale en warme sfeer!"
+             data-lang-en="A must-visit in Schaerbeek. The grills are excellent, cooked to perfection. Family-friendly and warm atmosphere!"
+             data-lang-tr="Schaerbeek'te mutlaka ziyaret edilmesi gereken bir adres. Izgaralar mükemmel, kusursuz pişirilmiş. Aile ortamı ve sıcak atmosfer!">
+            Une adresse incontournable à Schaerbeek. Les grillades sont excellentes, cuites à la perfection. Ambiance familiale et chaleureuse!
+          </p>
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="review-author">Karim A.</div>
+          <div class="review-source review-source-trip">TripAdvisor</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <span class="section-label"
+                data-lang-fr="Nous trouver"
+                data-lang-nl="Ons vinden"
+                data-lang-en="Find us"
+                data-lang-tr="Bizi bulun">Nous trouver</span>
+          <h2 class="section-title"
+              data-lang-fr="Contact &amp; Accès"
+              data-lang-nl="Contact &amp; Bereikbaarheid"
+              data-lang-en="Contact &amp; Access"
+              data-lang-tr="İletişim &amp; Ulaşım">Contact &amp; Accès</h2>
+          <span class="section-line" style="margin:16px 0;"></span>
+          <ul class="contact-info-list">
+            <li class="contact-info-item">
+              <i class="fa-solid fa-location-dot ci-icon-red"></i>
+              <span class="ci-text">Chaussée de Haecht 115, 1030 Schaerbeek, Bruxelles</span>
+            </li>
+            <li class="contact-info-item">
+              <i class="fa-solid fa-phone ci-icon-blue"></i>
+              <span class="ci-text"><a href="tel:+3222038300">+32 2 203 83 00</a></span>
+            </li>
+            <li class="contact-info-item">
+              <i class="fa-solid fa-clock ci-icon-blue"></i>
+              <span class="ci-text"
+                    data-lang-fr="Lun–Mer, Ven–Dim: 11h–23h"
+                    data-lang-nl="Ma–Wo, Vr–Zo: 11u–23u"
+                    data-lang-en="Mon–Wed, Fri–Sun: 11AM–11PM"
+                    data-lang-tr="Pzt–Çar, Cu–Paz: 11–23">Lun–Mer, Ven–Dim: 11h–23h</span>
+            </li>
+            <li class="contact-info-item">
+              <i class="fa-solid fa-circle-xmark ci-icon-red"></i>
+              <span class="ci-text ci-text-red"
+                    data-lang-fr="Jeudi : fermé"
+                    data-lang-nl="Donderdag : gesloten"
+                    data-lang-en="Thursday: closed"
+                    data-lang-tr="Perşembe: kapalı">Jeudi : fermé</span>
+            </li>
+            <li class="contact-info-item">
+              <i class="fa-solid fa-leaf ci-icon-green"></i>
+              <span class="ci-text"
+                    data-lang-fr="Halal certifié"
+                    data-lang-nl="Halal gecertificeerd"
+                    data-lang-en="Halal certified"
+                    data-lang-tr="Helal sertifikalı">Halal certifié</span>
+            </li>
+            <li class="contact-info-item">
+              <i class="fa-solid fa-umbrella-beach ci-icon-blue"></i>
+              <span class="ci-text"
+                    data-lang-fr="Terrasse extérieure"
+                    data-lang-nl="Buitenterras"
+                    data-lang-en="Outdoor seating"
+                    data-lang-tr="Dış mekan">Terrasse extérieure</span>
+            </li>
+            <li class="contact-info-item">
+              <i class="fa-solid fa-child-reaching ci-icon-blue"></i>
+              <span class="ci-text"
+                    data-lang-fr="Menu enfants disponible"
+                    data-lang-nl="Kindermenu beschikbaar"
+                    data-lang-en="Kids menu available"
+                    data-lang-tr="Çocuk menüsü mevcut">Menu enfants disponible</span>
+            </li>
+          </ul>
+          <a href="tel:+3222038300" class="btn-contact-call">
+            <i class="fa-solid fa-phone"></i>
+            <span data-lang-fr="Appeler maintenant"
+                  data-lang-nl="Nu bellen"
+                  data-lang-en="Call now"
+                  data-lang-tr="Şimdi ara">Appeler maintenant</span>
+          </a>
+          <a href="https://wa.me/3222038300" target="_blank" rel="noopener noreferrer" class="btn-contact-wa">
+            <i class="fa-brands fa-whatsapp" style="font-size:1.1rem;"></i>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+        <div class="map-wrap reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2518.0!2d4.3718!3d50.8658!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3c4e3a4b5d6c7%3A0x9f2b8e4a5c6d7e8f!2sChaussée%20de%20Haecht%20115%2C%201030%20Schaerbeek!5e0!3m2!1sfr!2sbe!4v1716000000001!5m2!1sfr!2sbe"
+            width="100%" height="420"
+            style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Has Kebab – Chaussée de Haecht 115, Schaerbeek"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY MOBILE CTA -->
+  <div id="sticky-cta">
+    <a href="tel:+3222038300" class="sticky-call">
+      <i class="fa-solid fa-phone"></i>
+      <span data-lang-fr="Appeler" data-lang-nl="Bellen" data-lang-en="Call" data-lang-tr="Ara">Appeler</span>
+    </a>
+    <a href="https://wa.me/3222038300" target="_blank" rel="noopener noreferrer" class="sticky-wa">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">
+        <span class="f-has">Has</span><span class="f-kebab"> Kebab</span>
+      </div>
+      <p class="footer-tagline"
+         data-lang-fr="Restaurant Turc Halal · Schaerbeek, Bruxelles"
+         data-lang-nl="Turks Halal Restaurant · Schaerbeek, Brussel"
+         data-lang-en="Turkish Halal Restaurant · Schaerbeek, Brussels"
+         data-lang-tr="Türk Helal Restoran · Schaerbeek, Brüksel">
+        Restaurant Turc Halal · Schaerbeek, Bruxelles
+      </p>
+      <div class="footer-halal">
+        <i class="fa-solid fa-leaf"></i>
+        <span data-lang-fr="100% HALAL CERTIFIÉ"
+              data-lang-nl="100% HALAL GECERTIFICEERD"
+              data-lang-en="100% HALAL CERTIFIED"
+              data-lang-tr="100% HELAL SERTİFİKALI">100% HALAL CERTIFIÉ</span>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#menu"    data-lang-fr="Menu"        data-lang-nl="Menu"             data-lang-en="Menu"        data-lang-tr="Menü">Menu</a></li>
+        <li><a href="#hours"   data-lang-fr="Horaires"    data-lang-nl="Openingstijden"   data-lang-en="Hours"       data-lang-tr="Saatler">Horaires</a></li>
+        <li><a href="#gallery" data-lang-fr="Galerie"     data-lang-nl="Galerij"          data-lang-en="Gallery"     data-lang-tr="Galeri">Galerie</a></li>
+        <li><a href="#reviews" data-lang-fr="Avis"        data-lang-nl="Beoordelingen"    data-lang-en="Reviews"     data-lang-tr="Yorumlar">Avis</a></li>
+        <li><a href="#contact" data-lang-fr="Contact"     data-lang-nl="Contact"          data-lang-en="Contact"     data-lang-tr="İletişim">Contact</a></li>
+      </ul>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.tripadvisor.com.tr/Restaurant_Review-g188644-d9566645-Reviews-Has_Kebab-Brussels.html" target="_blank" rel="noopener noreferrer" class="social-btn trip" aria-label="TripAdvisor"><i class="fa-brands fa-tripadvisor"></i></a>
+      </div>
+      <div class="footer-divider"></div>
+      <p class="footer-copy"
+         data-lang-fr="© 2026 Has Kebab. Tous droits réservés. Site réalisé par Digital Growth Partner."
+         data-lang-nl="© 2026 Has Kebab. Alle rechten voorbehouden. Website door Digital Growth Partner."
+         data-lang-en="© 2026 Has Kebab. All rights reserved. Website by Digital Growth Partner."
+         data-lang-tr="© 2026 Has Kebab. Tüm hakları saklıdır. Web sitesi Digital Growth Partner tarafından.">
+        © 2026 Has Kebab. Tous droits réservés. Site réalisé par Digital Growth Partner.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+
+    /* ── SCROLL PROGRESS BAR ── */
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    /* ── NAVBAR SCROLL ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    }, { passive: true });
+
+    /* ── HERO PARALLAX ── */
+    const heroEl = document.getElementById('hero-section');
+    function updateParallax() {
+      if (!window.matchMedia('(max-width: 768px)').matches) {
+        heroEl.style.backgroundPositionY = (window.scrollY * 0.45) + 'px';
+      }
+    }
+    window.addEventListener('scroll', updateParallax, { passive: true });
+
+    /* ── HAMBURGER / MOBILE MENU ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    mobileMenu.querySelectorAll('a.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* ── LANGUAGE TOGGLE ── */
+    const SUPPORTED_LANGS = ['fr', 'nl', 'en', 'tr'];
+    let currentLang = localStorage.getItem('haskebab-lang') || 'fr';
+
+    function applyLang(lang) {
+      if (!SUPPORTED_LANGS.includes(lang)) lang = 'fr';
+      currentLang = lang;
+      localStorage.setItem('haskebab-lang', lang);
+
+      document.querySelectorAll('[data-lang-' + lang + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-lang-' + lang);
+      });
+      document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
+        el.placeholder = el.getAttribute('data-placeholder-' + lang);
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
+
+    applyLang(currentLang);
+
+    /* ── INTERSECTION OBSERVER: REVEAL ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const siblings = el.parentElement.querySelectorAll('.reveal');
+          let idx = 0;
+          siblings.forEach((s, i) => { if (s === el) idx = i; });
+          el.style.transitionDelay = Math.min(idx, 6) * 0.1 + 's';
+          el.classList.add('visible');
+          revealObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ── STATS COUNTER ── */
+    function easeOutQuart(t) {
+      return 1 - Math.pow(1 - t, 4);
+    }
+    function animateCounter(el) {
+      if (el.dataset.static) return;
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0');
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutQuart(progress);
+        el.textContent = (eased * target).toFixed(decimals) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    const statNumbers = document.querySelectorAll('.stat-number[data-count]');
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    statNumbers.forEach(el => statsObserver.observe(el));
+
+    /* ── MENU TAB FILTER ── */
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+    let activeFilter = 'kebabs';
+
+    function filterMenu(filter) {
+      activeFilter = filter;
+
+      tabBtns.forEach(btn => {
+        btn.classList.remove('active-red', 'active-blue');
+        if (btn.dataset.filter === filter) {
+          btn.classList.add(filter === 'kebabs' ? 'active-red' : 'active-blue');
+        }
+      });
+
+      const visible = [];
+      menuCards.forEach(card => {
+        if (card.dataset.category === filter) {
+          card.style.display = '';
+          visible.push(card);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            if (card.dataset.category !== activeFilter) {
+              card.style.display = 'none';
+            }
+          }, 300);
+        }
+      });
+
+      visible.forEach((card, i) => {
+        card.style.display = '';
+        card.style.transitionDelay = i * 0.06 + 's';
+        requestAnimationFrame(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        });
+      });
+    }
+
+    menuCards.forEach(card => {
+      card.style.transition = 'opacity 0.3s ease, transform 0.3s ease, box-shadow 0.45s ease, transform 0.45s ease';
+    });
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => filterMenu(btn.dataset.filter));
+    });
+
+    filterMenu('kebabs');
+
+    /* ── GALLERY LIGHTBOX ── */
+    const galleryImages = [
+      'has kebab galeri.png',
+      'has kebab yemek 1.png',
+      'has kebab yemek 2.png',
+      'has kebab yemek 3.png',
+      'has kebab yemek 4.png',
+      'has kebab yemek 5.png',
+      'has kebab yemek 6.png',
+      'has kebab yemek 7.png'
+    ];
+    const galleryAlts = [
+      'Has Kebab Schaerbeek',
+      'Spécialité Has Kebab',
+      'Kebab Has Kebab',
+      'Pide Has Kebab',
+      'Izgara Has Kebab',
+      'Grillade Has Kebab',
+      'Plat turc Has Kebab',
+      'Cuisine Has Kebab'
+    ];
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+    let currentLightboxIndex = 0;
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      lightboxImg.src = galleryImages[index];
+      lightboxImg.alt = galleryAlts[index];
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => { lightboxImg.src = ''; }, 300);
+    }
+
+    function showLightboxImage(index) {
+      const total = galleryImages.length;
+      currentLightboxIndex = (index + total) % total;
+      lightboxImg.style.opacity = '0';
+      setTimeout(() => {
+        lightboxImg.src = galleryImages[currentLightboxIndex];
+        lightboxImg.alt = galleryAlts[currentLightboxIndex];
+        lightboxImg.style.opacity = '1';
+      }, 150);
+    }
+
+    lightboxImg.style.transition = 'opacity 0.2s ease';
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => openLightbox(parseInt(item.dataset.index, 10)));
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => showLightboxImage(currentLightboxIndex - 1));
+    lightboxNext.addEventListener('click', () => showLightboxImage(currentLightboxIndex + 1));
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showLightboxImage(currentLightboxIndex - 1);
+      if (e.key === 'ArrowRight') showLightboxImage(currentLightboxIndex + 1);
+    });
+
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        showLightboxImage(currentLightboxIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    /* ── HOURS: TODAY HIGHLIGHT + OPEN NOW ── */
+    (function highlightToday() {
+      const now = new Date();
+      const day = now.getDay();
+      const hour = now.getHours() + now.getMinutes() / 60;
+      const isOpenDay = day !== 4;
+      const isOpenTime = hour >= 11 && hour < 23;
+      const isOpen = isOpenDay && isOpenTime;
+
+      document.querySelectorAll('.hours-row[data-day]').forEach(row => {
+        if (parseInt(row.dataset.day, 10) === day) {
+          row.classList.add('today');
+          if (isOpen) {
+            const badge = document.createElement('span');
+            badge.className = 'open-now-badge';
+            badge.innerHTML = '<span class="open-dot"></span> Ouvert';
+            row.querySelector('.hours-day').appendChild(badge);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
